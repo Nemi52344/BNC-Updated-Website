@@ -55,6 +55,7 @@ function build() {
       html = fill(layout
         .replace('{{styles}}', list(page.styles).map(s => `<link rel="stylesheet" href="/assets/css/${s}">`).join('\n'))
         .replace('{{head}}', () => headExtra)
+        .replace('{{keywords}}\n', () => page.keywords ? '<meta name="keywords" content="' + esc(page.keywords) + '">\n' : '')
         .replace('{{scripts}}', list(page.scripts).map(s => `<script src="/assets/js/${s}"></script>`).concat(list(page.modules).map(s => `<script type="module" src="/assets/js/${s}"></script>`)).join('\n'))
         .replace('{{content}}', () => text.trim()))
         .replace(/\{\{title\}\}/g, () => page.title || '').replace(/\{\{description\}\}/g, () => page.description || '')
